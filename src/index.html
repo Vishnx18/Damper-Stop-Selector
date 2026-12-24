@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Damper Stop Selector · 007</title><style>/*style*/</style></head>
+<body><header><b>Damper Stop Selector</b><small>ENGINEERING 365　 /　 007</small><button id="save">Export JSON ↓</button></header>
+<main><small>VIBRATION LAB　 /　 06 → 14 Hz</small><h1>Which liner can absorb the stroke?</h1>
+<p>Minimize peak force without exceeding the available compression. Compare 12 starting phases with a shortcut that tests only the worst free stroke.</p>
+<section>
+<label>Gap per side <output id="gapOut"></output><input type="range" id="gap" min="0.5" max="4.5" step=".1" value="1.5"></label>
+<label>Usable depth <output id="depthOut"></output><input type="range" id="depth" min=".1" max="3" step=".05" value="1.8"></label>
+<label>Sweep duration <output id="msOut"></output><input type="range" id="ms" min="150" max="800" step="50" value="350"></label>
+<label>Inspect liner<select id="liner"><option>10</option><option selected>20</option><option>40</option><option>80</option><option>160</option></select></label></section>
+<div role="status" id="message"></div>
+<div class="grid"><article class="scene"><small id="trial"></small><h2>Signed stop force · N</h2><div id="plot"></div>
+<div class="legend"><span>━ Worst phase for liner</span><span>━ Free-stroke phase</span><span>┆ Drive off</span></div></article>
+<article><small>DEPTH CHECK　 /　 mm</small><h2 id="heading"></h2><div id="chart"></div><div id="compare"></div></article></div>
+<article><small>CATALOGUE　 /　 SAMPLED MAXIMA</small><div class="scroll"><table><thead><tr><th>Liner kN/m</th><th>Shortcut mm</th><th>Worst mm</th><th>Phase</th><th>Peak N</th><th>Depth</th></tr></thead><tbody id="rows"></tbody></table></div></article>
+<footer>Synthetic 100 N chirp · 400 ms coast · 8 kHz · phases 0° to 165° every 15°. Lossless elastic stops continue beyond usable depth for screening. Forces beyond that limit do not model the backing plate. Plot decimated for display. Export includes both full inspected traces. AI-assisted study for Vishnu Karthick Pandian C.</footer>
+</main><script type="module">/*script*/</script></body></html>
